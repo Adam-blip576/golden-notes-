@@ -1,0 +1,37 @@
+.panel{background:var(--panel);border:1px solid #ffffff1d;border-radius:20px;padding:clamp(17px,3vw,28px);box-shadow:0 16px 55px #0005;margin:18px 0}
+.instrument-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto;max-width:680px}.instrument{padding:18px 8px;font-size:1.05rem}.instrument strong{display:block;font-size:2rem;margin-bottom:8px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:15px 0}.status{padding:9px 12px;border-radius:10px;background:#ffffff0d;color:var(--muted);font-size:.92rem}
+.big-note{font-size:clamp(3.2rem,12vw,6rem);font-weight:900;line-height:1;color:var(--gold);text-align:center;text-shadow:0 0 24px #ffcb4b66;margin:20px 0}
+.wave{height:92px;display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden}.wave i{display:block;width:5px;border-radius:8px;background:linear-gradient(#fff0a6,#d99a25);height:14px;animation:wave 1s ease-in-out infinite alternate}.wave i:nth-child(3n){animation-delay:.2s}.wave i:nth-child(2n){animation-delay:.4s}@keyframes wave{to{height:65px}}
+.meter{height:13px;border-radius:20px;background:#ffffff17;position:relative;margin:22px 0}.meter:before{content:"";position:absolute;left:50%;top:-5px;height:23px;width:2px;background:#fff8}.needle{height:100%;width:4px;background:var(--gold);position:absolute;left:50%;border-radius:8px;transition:left .15s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.chord-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.string{height:125px;border:1px solid #ffffff35;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:10px;background:linear-gradient(90deg,#ffffff08,#ffffff02)}.dot{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#211600;display:grid;place-items:center;font-weight:900}
+select{background:#17142d;color:white;border:1px solid #ffffff35;border-radius:10px;padding:10px}
+.small{font-size:.88rem;color:var(--muted)}.list{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:8px 11px;border-radius:10px;background:#ffd76a1a;border:1px solid #ffd76a55;color:var(--gold)}
+footer{text-align:center;color:#89849e;padding:25px;font-size:.82rem}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.instrument-grid{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.chord-grid{gap:5px}.string{height:110px}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<header><div class="brand">✦ GOLDEN <span>NOTES</span></div><nav>
+<button data-page="home" class="active">Home</button><button data-page="notes">Notes</button><button data-page="tuning">Tuning</button><button data-page="decoder">Song Decoder</button><button data-page="learn">Learn</button>
+</nav></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div class="orb"><button id="startBtn">▶ PLAY</button></div><h1>Golden Notes</h1><p class="sub">Find your sound. Learn your notes. Make your music.</p>
+ <div class="instrument-grid">
+  <button class="instrument active" data-instrument="ukulele"><strong>🎸</strong>Ukulele</button>
+  <button class="instrument" data-instrument="guitar"><strong>🎸</strong>Guitar</button>
+  <button class="instrument" data-instrument="piano"><strong>🎹</strong>Piano</button>
+ </div><p class="small">Choose an instrument, then press Play to begin.</p></div>
+</section>
+<section id="notes" class="page"><div class="panel"><h2>♪ Note Detector</h2><p>Allow microphone access, play one clear note, and Golden Notes will try to identify its pitch.</p><div class="toolbar"><button class="primary" id="micNotes">🎙 Start microphone</button><button id="stopNotes">Stop</button><span class="status" id="micStatus">Microphone is off</span></div><div class="big-note" id="detected">—</div><div class="wave" aria-hidden="true" id="wave"></div><p class="small" id="frequency">Play a note near your microphone.</p></div></section>
+<section id="tuning" class="page"><div class="panel"><h2>♩ Tuning Helper</h2><p>Choose a string or piano reference note. Play it into the microphone to see whether the pitch is low or high.</p><div class="toolbar"><label for="target">Target note</label><select id="target"></select><button class="primary" id="micTune">🎙 Listen and tune</button><button id="stopTune">Stop</button></div><div class="big-note" id="tuneNote">—</div><div class="meter"><div class="needle" id="needle"></div></div><div class="toolbar" style="justify-content:space-between"><span>Too low</span><strong id="tuneAdvice">Play the target note</strong><span>Too high</span></div><p class="small" id="tuneFreq">Tuning uses the microphone and may be affected by background noise.</p></div></section>
+<section id="decoder" class="page"><div class="panel"><h2>♫ Song Decoder</h2><p>Record a short sequence of notes. Play them one at a time; the app collects detected note names into a song idea.</p><div class="toolbar"><button class="primary" id="recordSong">🎙 Start recording</button><button id="stopSong">Stop</button><button id="clearSong">Clear notes</button></div><div class="big-note" id="songCount">0 notes</div><div class="list" id="songNotes"><span class="small">Your notes will appear here.</span></div><div class="toolbar"><button id="playSong">▶ Play back notes</button></div><p class="small" id="songMessage">This is a simple note-sequence recorder, not automatic song recognition.</p></div></section>
+<section id="learn" class="page"><div class="panel"><h2>✧ Chord & Note Learning</h2><p>Explore a beginner ukulele chord shape. The numbered dots show finger positions; open strings are marked O.</p><div class="toolbar"><label for="chord">Chord</label><select id="chord"><option value="C">C major</option><option value="Am">A minor</option><option value="F">F major</option><option value="G">G major</option></select><span class="status" id="chordHint">C major</span></div><div class="chord-grid" id="chordDiagram"></div><p id="chordDescription">Place your third finger on the A string, third fret. Strum all four strings.</p><div class="toolbar"><button class="primary" id="hearChord">♪ Hear reference notes</button></div></div></section>
+</main>
+<footer>Golden Notes · Keep practising, one note at a time ✦</footer>
+<script>
+const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('nav button')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+nav.forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.getElementById('startBtn').onclick=()=>showPage('notes');
